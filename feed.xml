@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>纸与硅</title>
+    <link>https://Vshang111.github.io/paper-and-silicon/</link>
+    <description>记录与分享日常：读到的事、碰见的事、反复想起的念头。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://Vshang111.github.io/paper-and-silicon/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>日常随记</title>
+      <link>https://Vshang111.github.io/paper-and-silicon/post-001.html</link>
+      <guid isPermaLink="true">https://Vshang111.github.io/paper-and-silicon/post-001.html</guid>
+      <description>开篇不妨简单一些。这个博客用来分享日常：最近读到了什么，碰见了什么有意思的事，又有哪些念头，过了几天还会想起来。</description>
+      <category>开篇</category>
+      <category>随笔</category>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0800</pubDate>
+    </item>
+
+  </channel>
+</rss>
