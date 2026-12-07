@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$RepoName = "paper-and-silicon",
   [string]$Token = $env:GH_TOKEN
 )
@@ -62,7 +62,7 @@ try { $repo = Api "GET" "/repos/$login/$RepoName" } catch { $Exists = $false }
 if (-not $Exists) {
   $repo = Api "POST" "/user/repos" @{
     name        = $RepoName
-    description = "纸与硅：高等数学笔记与 MIPS32 架构 CPU 开发记录"
+    description = "Beyouleft_Blog：高等数学笔记与 MIPS32 架构 CPU 开发记录"
     private     = $false
     has_wiki    = $false
   }
@@ -87,7 +87,7 @@ if (-not (Test-Path ".git")) { git init -b main | Out-Null }
 git config user.name  $login
 git config user.email "$login@users.noreply.github.com"
 git add -A
-if (git status --porcelain) { git commit -m "上线：纸与硅" | Out-Null }
+if (git status --porcelain) { git commit -m "上线：Beyouleft_Blog" | Out-Null }
 $Auth = "AUTHORIZATION: basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$Token"))
 try { git remote remove origin 2>$null } catch { }
 # 用 用户@github.com 的形式，绕开全局 url.insteadOf（本机有 gh-proxy 镜像改写）

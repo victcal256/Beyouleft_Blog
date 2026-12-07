@@ -1,173 +1,43 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>纸与硅 · 高数、芯片，和一些没处放的念头</title>
-<meta name="description" content="一个安静的个人博客：高等数学的学习笔记，MIPS32 架构 CPU 的开发记录，以及日常的零碎想法。">
-<meta name="theme-color" content="#fbfaf7">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="alternate" type="application/rss+xml" title="纸与硅" href="feed.xml">
-<script>
-  /* 提前应用主题，避免刷新时闪白 */
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem("ps-theme"); } catch (e) {}
-    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
-    document.documentElement.classList.add("js");
-  })();
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyouleft_Blog</title>
+  <meta name="description" content="Beyouleft_Blog：高数笔记、MIPS32 CPU 开发，和一些没处放的念头。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Beyouleft_Blog" href="feed.xml">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="skip-link" href="#main">跳到正文</a>
-
-<header class="nav">
-  <div class="wrap nav__inner">
-    <a class="brand" href="index.html" aria-label="纸与硅 首页">
-      <span class="brand__mark" aria-hidden="true">纸</span>
-      <span class="brand__name">纸与硅</span>
-    </a>
-
-    <nav class="nav__links" id="navLinks" aria-label="主导航">
-      <a class="nav__link is-active" href="index.html">首页</a>
-      <a class="nav__link" href="archive.html">文章</a>
-      <a class="nav__link" href="tags.html">标签</a>
-      <a class="nav__link" href="index.html#about">关于</a>
-    </nav>
-
-    <div class="nav__tools">
-      <a class="nav__link" href="feed.xml" title="RSS 订阅">RSS</a>
-      <button class="theme-toggle" type="button" aria-label="切换明暗主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <button class="nav__burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero__inner">
-      <p class="kicker">个人博客 · 始于 2026</p>
-      <h1 class="hero__title">
-        一半在纸上，<br>
-        <em>一半在硅里。</em>
-      </h1>
-      <p class="hero__lead">先开一个地方，把想写的东西放进来：读到的、想到的、做了一半的。方向不急着定，先写起来。</p>
-      <div class="hero__actions">
-        <a class="btn btn--solid" href="post-001.html">
-          读最新一篇
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="#directions">看看这个站</a>
-      </div>
-      <div class="hero__meta">
-        <span>更新频率 <b>不定期</b></span>
-        <span>已有文章 <b>1 篇</b></span>
-        <span>主题 <b>随笔 · 日常 · 待定</b></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 方向 -->
-  <section class="section" id="directions">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <h2 class="section__title">会写什么</h2>
-          <p class="section__desc">还没有固定的方向，先写着。</p>
-        </div>
-        <a class="section__more" href="tags.html">按标签浏览 →</a>
-      </div>
-
-            <p class="note">还没有固定的方向。先记日常：读到的、碰上的、反复想起的。等哪件事整理清楚了，再给它单独立一条线；高数和那块 CPU 也不会丢，只是还没到写的时候。</p>
-    </div>
-  </section>
-
-  <!-- 最新文章 -->
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <h2 class="section__title">最新一篇</h2>
-          <p class="section__desc">第一篇，先记一些日常。</p>
-        </div>
-        <a class="section__more" href="archive.html">全部文章 →</a>
-      </div>
-
-      <a class="latest reveal" href="post-001.html">
-        <div>
-          <p class="latest__eyebrow">N° 01 · 开篇</p>
-          <h3 class="latest__title">关于这个博客</h3>
-          <p class="latest__desc">开篇不妨简单一些。这个博客用来分享日常：读到了什么，碰见了什么有意思的事，又有哪些念头。</p>
-          <div class="latest__meta">
-            <span>2026 · 12 · 07</span>
-            <span>约 1 分钟</span>
-            <span>开篇 / 随笔</span>
-          </div>
-        </div>
-        <div class="latest__aside" aria-hidden="true">01</div>
-      </a>
-    </div>
-  </section>
-
-  <!-- 关于 -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <h2 class="section__title">关于这个站</h2>
-          <p class="section__desc">为什么写，以及它是什么做的。</p>
-        </div>
-      </div>
-
-      <div class="about">
-        <div class="about__text reveal">
-          <p> 我写这个博客，<strong>不是为了流量</strong>。它更像一本摊开在桌上的笔记本：写过的东西会留下来，某天回头翻的时候，能看见自己是怎么一点点想明白的。 </p>
-          <p>所以篇幅不会统一，短的可能只有几句，长的会写透一个念头。更新也不规律——想起什么，什么时候写。写了一半又改主意的东西，会标出来。</p>
-          <p>如果你也在写点什么，欢迎顺着 RSS 找我聊。错字、说错的地方，直接指出就好。</p>
-        </div>
-
-        <div class="reveal" data-delay="100">
-          <div class="fact"><div class="fact__k">站点</div><div class="fact__v">纸与硅 · Paper &amp; Silicon</div></div>
-          <div class="fact"><div class="fact__k">内容</div><div class="fact__v">随笔 · 日常 · 待定</div></div>
-          <div class="fact"><div class="fact__k">技术</div><div class="fact__v">手写 HTML / CSS / JS，无框架、无构建</div></div>
-          <div class="fact"><div class="fact__k">托管</div><div class="fact__v">GitHub Pages，永久免费</div></div>
-          <div class="fact"><div class="fact__k">订阅</div><div class="fact__v"><a href="feed.xml">RSS</a></div></div>
-          <div class="fact"><div class="fact__k">开始于</div><div class="fact__v">2026 年 12 月</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
   <div class="wrap">
-    <div class="footer__inner">
-      <div>
-        <div class="footer__brand">纸与硅</div>
-        <p class="footer__desc">把想清楚的东西写下来。<br>数学、芯片，和一些没处放的念头。</p>
-      </div>
-      <nav class="footer__links" aria-label="页脚导航">
-        <a href="archive.html">全部文章</a>
+    <header class="site-head">
+      <a class="brand" href="index.html">Beyouleft_Blog</a>
+      <nav class="site-nav">
+        <a href="archive.html">文章</a>
         <a href="tags.html">标签</a>
-        <a href="index.html#about">关于</a>
         <a href="feed.xml">RSS</a>
       </nav>
-    </div>
-    <div class="footer__bottom">
-      <span>© <span data-year>2026</span> 纸与硅</span>
-      <span>用 HTML 与一点耐心写成</span>
-    </div>
-  </div>
-</footer>
+    </header>
 
-<script src="assets/js/main.js"></script>
+    <main>
+      <p class="intro">一个记笔记的地方。读到的、想到的、做了一半的，都往这里放。方向不急着定，先写起来。</p>
+
+      <ul class="post-list">
+        <li>
+          <a class="post-title" href="post-001.html">关于这个博客</a>
+          <time class="post-date" datetime="2026-12-07">2026-12-07</time>
+        </li>
+      </ul>
+
+      <p class="foot-note">共 1 篇 · 更新不定期</p>
+    </main>
+
+    <footer class="site-foot">
+      <span>© 2026 Beyouleft_Blog</span>
+      <span><a href="archive.html">全部文章</a> · <a href="feed.xml">RSS</a></span>
+    </footer>
+  </div>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

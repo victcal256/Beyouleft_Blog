@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面不存在 · 纸与硅</title>
-<meta name="theme-color" content="#fbfaf7">
-<link rel="icon" href="/paper-and-silicon/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/paper-and-silicon/assets/css/style.css">
-<script>
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem("ps-theme"); } catch (e) {}
-    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
-    document.documentElement.classList.add("js");
-  })();
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面不存在 · Beyouleft_Blog</title>
+  <link rel="stylesheet" href="/paper-and-silicon/assets/css/style.css">
+  <link rel="icon" href="/paper-and-silicon/assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<main id="main" style="min-height:80vh;display:grid;place-items:center;padding:40px 0;">
-  <div class="wrap" style="text-align:center;">
-    <p class="kicker" style="justify-content:center;">404</p>
-    <h1 class="hero__title" style="font-size:clamp(40px,9vw,92px);margin-bottom:18px;">这一页<em>不存在</em></h1>
-    <p class="hero__lead" style="margin-inline:auto;color:var(--ink-2)"> 可能是链接写错了，也可能是它还没被写出来。<br> 后者的话，你可以去文章列表看看已有哪些。 </p>
-    <div class="hero__actions" style="justify-content:center;margin-top:28px;">
-      <a class="btn btn--solid" href="/paper-and-silicon/index.html">回到首页</a>
-      <a class="btn btn--ghost" href="/paper-and-silicon/archive.html">全部文章</a>
-    </div>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="/paper-and-silicon/index.html">Beyouleft_Blog</a>
+      <nav class="site-nav">
+        <a href="/paper-and-silicon/archive.html">文章</a>
+        <a href="/paper-and-silicon/tags.html">标签</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title">404</h1>
+      <p class="empty">这一页不存在。可能是链接旧了，或者我改过文件名。</p>
+      <p class="foot-note"><a href="/paper-and-silicon/index.html">← 回首页</a></p>
+    </main>
+
+    <footer class="site-foot">
+      <span>© 2026 Beyouleft_Blog</span>
+      <span><a href="/paper-and-silicon/index.html">首页</a></span>
+    </footer>
   </div>
-</main>
 </body>
 </html>

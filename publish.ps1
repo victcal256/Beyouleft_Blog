@@ -1,4 +1,4 @@
-﻿<#
+<#
   一键发布到 GitHub Pages
   ------------------------------------------------------------------
   用法（在本目录执行）：
@@ -19,7 +19,7 @@
 
 param(
   [string]$RepoName = "paper-and-silicon",
-  [string]$Description = "纸与硅：高等数学笔记与 MIPS32 架构 CPU 开发记录"
+  [string]$Description = "Beyouleft_Blog：高等数学笔记与 MIPS32 架构 CPU 开发记录"
 )
 
 $ErrorActionPreference = "Stop"
@@ -100,7 +100,7 @@ git add -A
 if ($LASTEXITCODE -eq 0) {
   Write-Host "没有新的改动，跳过提交。"
 } else {
-  git commit -m "site: 纸与硅 初始化" | Out-Null
+  git commit -m "site: Beyouleft_Blog 初始化" | Out-Null
   Write-Host "已提交。"
 }
 
