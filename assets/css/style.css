@@ -77,7 +77,6 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   font-family: var(--mono);
   font-size: 13.5px;
   font-weight: 600;
@@ -88,6 +87,7 @@ a:hover {
   display: block;
   width: 18px;
   height: 18px;
+  margin-right: 8px;
   border-radius: 5px;
 }
 
