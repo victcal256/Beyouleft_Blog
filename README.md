@@ -2,7 +2,7 @@
 
 个人笔记站。纯静态 HTML / CSS，无框架、无构建、无外部字体，托管在 GitHub Pages。
 
-线上地址：<https://vshang111.github.io/paper-and-silicon/>
+线上地址：<https://victcal256.github.io/paper-and-silicon/>
 
 ## 结构
 
