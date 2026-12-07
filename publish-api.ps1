@@ -1,5 +1,5 @@
 param(
-  [string]$RepoName = "paper-and-silicon",
+  [string]$RepoName = "Beyouleft_Blog",
   [string]$Token = $env:GH_TOKEN
 )
 $ErrorActionPreference = "Stop"

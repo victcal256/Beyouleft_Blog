@@ -2,12 +2,12 @@
 
 个人笔记站。纯静态 HTML / CSS，无框架、无构建、无外部字体，托管在 GitHub Pages。
 
-线上地址：<https://victcal256.github.io/paper-and-silicon/>
+线上地址：<https://victcal256.github.io/Beyouleft_Blog/>
 
 ## 结构
 
 ```
-paper-and-silicon/
+Beyouleft_Blog/
 ├── index.html          首页：简介 + 文章列表
 ├── archive.html        全部文章
 ├── tags.html           标签与分类

@@ -2,7 +2,7 @@
   一键发布到 GitHub Pages
   ------------------------------------------------------------------
   用法（在本目录执行）：
-      pwsh -File .\publish.ps1                    # 仓库名默认 paper-and-silicon
+      pwsh -File .\publish.ps1                    # 仓库名默认 Beyouleft_Blog
       pwsh -File .\publish.ps1 -RepoName myblog   # 自定义仓库名
 
   它会做这些事：
@@ -18,7 +18,7 @@
 #>
 
 param(
-  [string]$RepoName = "paper-and-silicon",
+  [string]$RepoName = "Beyouleft_Blog",
   [string]$Description = "Beyouleft_Blog：高等数学笔记与 MIPS32 架构 CPU 开发记录"
 )
 
