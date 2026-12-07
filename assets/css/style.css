@@ -75,10 +75,26 @@ a:hover {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0;
+}
+
+.brand__mark {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand__mark {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
 }
 
 .site-nav {

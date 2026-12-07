@@ -19,7 +19,7 @@ paper-and-silicon/
 ├── assets/
 │   ├── css/style.css   全部样式
 │   ├── js/main.js      两个小功能，可以删掉
-│   └── img/favicon.svg
+│   └── img/            logo.png、favicon-32.png、favicon-64.png、apple-touch-icon.png
 ├── publish-api.ps1     用令牌一键发布（推荐）
 └── publish.ps1         用 gh 一键发布（需要 gh 登录）
 ```
