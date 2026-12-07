@@ -90,15 +90,18 @@ git add -A
 if (git status --porcelain) { git commit -m "上线：纸与硅" | Out-Null }
 $Auth = "AUTHORIZATION: basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$Token"))
 try { git remote remove origin 2>$null } catch { }
-git remote add origin "https://github.com/$login/$RepoName.git"
+# 用 用户@github.com 的形式，绕开全局 url.insteadOf（本机有 gh-proxy 镜像改写）
+git remote add origin "https://$login@github.com/$login/$RepoName.git"
 $pushed = $false
+$ErrorActionPreference = 'Continue'   # git 把进度写 stderr，PS5.1 会当成错误
 for ($i = 1; $i -le 3; $i++) {
-  git -c http.extraHeader="$Auth" push -u origin main 2>&1 | Out-String | Write-Host
+  git -c http.extraHeader="$Auth" push -u origin main
   if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
   Write-Host "  推送失败，第 $i 次重试…" -ForegroundColor Yellow
   Start-Sleep -Seconds 5
 }
 if (-not $pushed) { throw "git push 三次均失败" }
+$ErrorActionPreference = "Stop"
 Say "  推送完成" "Green"
 
 Say "[5/5] 开启 GitHub Pages…"

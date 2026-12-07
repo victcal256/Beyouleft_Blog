@@ -42,25 +42,42 @@ npx serve .
 
 ## 三、发布到 GitHub Pages
 
-### 0. 一条命令（推荐，需要 GitHub CLI）
+### 0. 一条命令（推荐：用个人令牌，不需要 gh）
 
-装了 [gh](https://cli.github.com/) 的话，在本目录执行：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\publish.ps1
-```
-
-第一次会在浏览器里让你粘贴一次验证码完成授权。之后它自动：
-建仓库 → 改好 `404.html` 与 `feed.xml` 里的用户名/仓库路径 → 提交推送 → 开启 Pages → 等站点上线并打印网址。
-
-想换仓库名：
+1. 打开 <https://github.com/settings/tokens/new?scopes=repo,workflow&description=ps-blog-page>，
+   点最下面的 **Generate token**，复制 `ghp_` 开头的那串。
+2. 在本目录执行（令牌只放环境变量，不写进任何文件）：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\publish.ps1 -RepoName myblog
+$env:GH_TOKEN = "ghp_你的令牌"
+powershell -ExecutionPolicy Bypass -File .\publish-api.ps1
 ```
 
-> 脚本是 UTF-8 with BOM + PowerShell 5.1 兼容写法。如果提示“无法加载文件，因为在此系统上禁止运行脚本”，
-> 用上面带 `-ExecutionPolicy Bypass` 的命令即可，不用改系统设置。
+它会自动：验证令牌 → 没有仓库就建一个公开仓库 → 把 `feed.xml` 里的 `YOUR-USERNAME` 换成你的用户名
+→ 提交推送 → 开启 Pages → 等站点上线并打印网址。想换仓库名加 `-RepoName myblog`。
+
+> 令牌只需要 `repo` + `workflow` 权限。用完可在 Settings → Developer settings → Personal access tokens 里删掉。
+> 脚本是 UTF-8 with BOM + PowerShell 5.1 兼容写法；如果提示“禁止运行脚本”，用带 `-ExecutionPolicy Bypass` 的命令即可。
+
+### 0b. 用 GitHub CLI（可选）
+
+装了 [gh](https://cli.github.com/) 的话，先 `gh auth login --web` 完成一次浏览器授权，再执行
+`powershell -ExecutionPolicy Bypass -File .\publish.ps1`。
+
+注意：gh 用 `--with-token` 读令牌时要求 `read:org` 权限，只有 `repo` 会报
+`missing required scope 'read:org'`，所以令牌方式请用上面的 `publish-api.ps1`。
+
+### 0c. 之后的日常更新
+
+改完文章后：
+
+```powershell
+git add -A
+git commit -m "新文章：xxx"
+git push
+```
+
+Push 一次，Pages 会在半分钟内自动重新构建。
 
 ### 1. 手动：新建仓库
 
