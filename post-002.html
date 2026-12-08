@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微分中值定理：从费马引理到柯西 · Beyouleft_Blog</title>
+  <meta name="description" content="费马引理、罗尔、拉格朗日、柯西中值定理排成一条链，附辅助函数三步套路与笔记 PDF。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="alternate" type="application/rss+xml" title="Beyouleft_Blog" href="feed.xml">
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="index.html"><img class="brand__mark" src="assets/img/logo.png" alt="" width="18" height="18">Beyouleft_Blog</a>
+      <nav class="site-nav">
+        <a href="archive.html">文章</a>
+        <a href="tags.html">标签</a>
+        <a href="feed.xml">RSS</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <header class="article-head">
+          <h1>微分中值定理：从费马引理到柯西</h1>
+          <p class="meta"><span><time datetime="2026-12-08">2026-12-08</time></span><span>高数</span><span>笔记</span></p>
+        </header>
+
+        <p class="lead">导数这一章，前面都在算，到这里忽然开始"存在"。极限存在、导数存在，现在轮到一个点存在——你知道它在那儿，但不知道它在哪。</p>
+
+        <p>我把这一节整理成了六页笔记，按定理链、证明、例题三块排。下面是导读，说清楚这份笔记的组织方式，以及我认为最值得花时间的地方。</p>
+
+        <h2>四条定理，其实是一条链</h2>
+
+        <p><strong>费马引理。</strong>最朴素的一条：可导点取极值，导数必为零。</p>
+
+        <p>设 f 在点 x₀ 的某邻域 U(x₀) 内有定义，且在 x₀ 处可导。若对任意 <span class="math">\(x \in U(x_0)\)</span> 都有 <span class="math">\(f(x) \le f(x_0)\)</span>（或 <span class="math">\(f(x) \ge f(x_0)\)</span>），则</p>
+
+        <p class="formula">\[ f'(x_0) = 0. \]</p>
+
+        <p>证明只用一句话：在 x₀ 左侧差商非正、右侧差商非负，夹到中间只能是零。它本身不"中值"，但它是后面所有定理的发动机。</p>
+
+        <p><strong>罗尔定理。</strong>给费马加一条保险：两端一样高，中间必有一处切线水平。</p>
+
+        <p>设 f 在 [a, b] 上连续，在 (a, b) 内可导，且 <span class="math">\(f(a) = f(b)\)</span>，则存在 <span class="math">\(\xi \in (a, b)\)</span>，使得</p>
+
+        <p class="formula">\[ f'(\xi) = 0. \]</p>
+
+        <p>证明只做一件事：连续函数在闭区间必有最值 M、m。若 M = m，则 f 为常数，导数处处为零；若 M &gt; m，因 <span class="math">\(f(a) = f(b)\)</span>，至少有一个最值在 (a, b) 内部取到，于是用费马引理。</p>
+
+        <p><strong>拉格朗日中值定理。</strong>把"两端相等"这个条件拿掉。</p>
+
+        <p>设 f 在 [a, b] 上连续，在 (a, b) 内可导，则存在 <span class="math">\(\xi \in (a, b)\)</span>，使得</p>
+
+        <p class="formula">\[ f(b) - f(a) = f'(\xi)\,(b - a), \]</p>
+
+        <p>或写成</p>
+
+        <p class="formula">\[ f'(\xi) = \frac{f(b) - f(a)}{b - a}. \]</p>
+
+        <p>若 <span class="math">\(x,\ x + \Delta x \in (a, b)\)</span>，则存在 <span class="math">\(\xi \in (x,\ x + \Delta x)\)</span>，有有限增量公式</p>
+
+        <p class="formula">\[ \Delta y = f(x + \Delta x) - f(x) = f'(x + \theta\,\Delta x)\,\Delta x,\quad 0 &lt; \theta &lt; 1. \]</p>
+
+        <p>证明很漂亮：既然两端不等，就构造一条过两端的割线，把 f(x) 减去这条直线，新函数两端就相等了，直接套罗尔。所以拉格朗日的证明不是新证明，是罗尔的复用。</p>
+
+        <p><strong>柯西中值定理。</strong>再走一步：不是一个函数减直线，是两个函数一起减。</p>
+
+        <p>设 f、g 在 [a, b] 上连续，在 (a, b) 内可导，且 <span class="math">\(g'(x) \neq 0\)</span>，则存在 <span class="math">\(\xi \in (a, b)\)</span>，使得</p>
+
+        <p class="formula">\[ \frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(\xi)}{g'(\xi)}. \]</p>
+
+        <p>构造 <span class="math">\(F(x) = f(x) - k\,g(x)\)</span>，其中 <span class="math">\(k = \dfrac{f(b) - f(a)}{g(b) - g(a)}\)</span>，条件里要求 <span class="math">\(g' \neq 0\)</span>，就是为了让这个构造站得住。</p>
+
+        <p>四步下来会发现，它们的证明是同一个动作：造一个满足罗尔条件的辅助函数。这是这一节真正的主题，也是笔记里我反复标出来的地方。</p>
+
+        <h2>辅助函数怎么找</h2>
+
+        <p>例题里最费时间的是"存在 <span class="math">\(\xi\)</span> 使 <span class="math">\(f'(\xi) + \cdots = 0\)</span>"这一类。笔记里给了三步套路：</p>
+
+        <ol>
+          <li>化简。所有项搬到等号一侧，去分母，整理成 <span class="math">\(F'(\xi) = 0\)</span> 的形状。</li>
+          <li>反推 F。看到 <span class="math">\(f' + f\)</span> 想 <span class="math">\((e^x f)'\)</span>，看到 <span class="math">\(f' + 2\xi f\)</span> 想 <span class="math">\((e^{\xi^2} f)'\)</span>，看到 <span class="math">\(f'g + fg'\)</span> 想 <span class="math">\((fg)'\)</span>。本质上是积分因子，只是用乘法法则反过来看。</li>
+          <li>验证罗尔。F 在两端的值相等，通常靠题目给的 <span class="math">\(f(a) = f(b) = 0\)</span> 之类的条件凑出来。</li>
+        </ol>
+
+        <p>11 道例题按这个套路排了一遍，从单中值等式、双中值点，到不等式和极限的应用。第 7、10 题是双中值点，要先后用两次定理，中间夹一次零点存在定理，最容易卡住，建议单独看。</p>
+
+        <h2>笔记的形式</h2>
+
+        <p>六页，LaTeX 排版，公式清楚，能直接读。顺序是：费马引理、罗尔、拉格朗日、柯西各带证明，然后 11 道例题的题干与解析，最后是套路总结。</p>
+
+        <p>PDF 原稿放在我的 GitHub 仓库里：<a href="https://github.com/victcal256/Calculus-Notes/blob/main/notes/01-微分中值定理.pdf">Calculus-Notes · 01 微分中值定理.pdf</a>。</p>
+
+        <h2>一点说明</h2>
+
+        <p>这份笔记是我自己写的，不是教材。定理的表述、证明的顺序、例题的编排，都按我自己的理解重排过：有些教材里用来过渡的推导我省掉了，有些地方则多写了一句"为什么这么想"。</p>
+
+        <p>这些笔记是从我的手稿整理出来的，不是按教材章节线性写的，所以上传顺序可能有些跳；缺的部分我会补上。下一篇写泰勒公式。</p>
+
+        <div class="article-foot">
+          <span><a href="tags.html#tag-高数">高数</a> · <a href="tags.html#tag-笔记">笔记</a></span>
+          <span><a href="index.html">返回首页</a></span>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <span>© 2026 Beyouleft_Blog</span>
+      <span><a href="archive.html">全部文章</a> · <a href="feed.xml">RSS</a></span>
+    </footer>
+  </div>
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+  <script>
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  </script>
+</body>
+</html>

@@ -389,3 +389,36 @@ article th {
     gap: 6px;
   }
 }
+
+/* ---------- 公式（KaTeX） ---------- */
+
+article .katex {
+  font-size: 1.02em;
+}
+
+.katex-display {
+  margin: 1.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1px 0;
+}
+
+.katex-display > .katex {
+  white-space: normal;
+}
+article p.formula {
+  margin: 1.5em 0;
+}
+
+article p.formula .katex-display {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  article .katex {
+    font-size: 0.93em;
+  }
+
+  .katex-display {
+    margin: 1.1em 0;
+  }
+}

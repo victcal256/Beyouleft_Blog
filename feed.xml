@@ -5,8 +5,18 @@
     <link>https://victcal256.github.io/Beyouleft_Blog/</link>
     <description>记录与分享日常：读到的事、碰见的事、反复想起的念头。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 08 Dec 2026 22:30:00 +0800</lastBuildDate>
     <atom:link href="https://victcal256.github.io/Beyouleft_Blog/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>微分中值定理：从费马引理到柯西</title>
+      <link>https://victcal256.github.io/Beyouleft_Blog/post-002.html</link>
+      <guid isPermaLink="true">https://victcal256.github.io/Beyouleft_Blog/post-002.html</guid>
+      <description>费马引理、罗尔、拉格朗日、柯西排成一条链，附辅助函数三步套路与六页笔记 PDF。</description>
+      <category>高数</category>
+      <category>笔记</category>
+      <pubDate>Mon, 08 Dec 2026 22:30:00 +0800</pubDate>
+    </item>
 
     <item>
       <title>这个博客名字的来历</title>
